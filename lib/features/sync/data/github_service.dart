@@ -30,7 +30,7 @@ class GithubService {
 
   Map<String, String> _headers(String token) {
     return {
-      'Authorization': 'Bearer $token',
+      'Authorization': 'token $token',
       'Accept': 'application/vnd.github.v3+json',
       'X-GitHub-Api-Version': '2022-11-28',
     };
@@ -38,11 +38,27 @@ class GithubService {
 
   /// Verifies if the token and repo are valid
   Future<bool> verifyConnection(String token, String owner, String repo) async {
-    final response = await http.get(
-      Uri.parse('$_baseUrl/repos/$owner/$repo'),
-      headers: _headers(token),
-    );
-    return response.statusCode == 200;
+    print('🔍 Verifying connection...');
+    print('   Owner: $owner');
+    print('   Repo: $repo');
+    print('   Token: ${token.substring(0, 10)}...');
+
+    final url = '$_baseUrl/repos/$owner/$repo';
+    print('   URL: $url');
+
+    try {
+      final response = await http.get(Uri.parse(url), headers: _headers(token));
+
+      print('   Response status: ${response.statusCode}');
+      print(
+        '   Response body: ${response.body.substring(0, response.body.length > 200 ? 200 : response.body.length)}',
+      );
+
+      return response.statusCode == 200;
+    } catch (e) {
+      print('   ❌ Error: $e');
+      return false;
+    }
   }
 
   /// Fetches a file content from the repo
