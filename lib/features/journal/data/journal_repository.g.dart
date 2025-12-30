@@ -54,4 +54,4 @@ final class JournalRepositoryProvider
   }
 }
 
-String _$journalRepositoryHash() => r'9bb197c8882f397fadecb45139f1cc77ac907d8c';
+String _$journalRepositoryHash() => r'b4d56e978c807df45f71004e9a056ec0cb3834f5';

@@ -13,24 +13,40 @@ class HabitsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Manage Habits')),
       body: habitsAsync.when(
-        data: (habits) => ListView.builder(
-          itemCount: habits.length,
-          itemBuilder: (context, index) {
-            final habit = habits[index];
-            return ListTile(
-              title: Text(habit.title),
-              subtitle: Text('${habit.target} ${habit.unit}'),
-              trailing: IconButton(
-                icon: const Icon(LucideIcons.trash2, size: 20),
-                onPressed: () {
-                  ref
-                      .read(habitsControllerProvider.notifier)
-                      .deleteHabit(habit.id);
-                },
-              ),
+        data: (habits) {
+          if (habits.isEmpty) {
+            return const Center(
+              child: Text('No habits yet. Add one to get started!'),
             );
-          },
-        ),
+          }
+
+          return ListView.builder(
+            padding: const EdgeInsets.all(16),
+            itemCount: habits.length,
+            itemBuilder: (context, index) {
+              final habit = habits[index];
+
+              return Card(
+                margin: const EdgeInsets.only(bottom: 12),
+                child: ListTile(
+                  title: Text(
+                    habit.title,
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  subtitle: Text('Target: ${habit.target} ${habit.unit}'),
+                  trailing: IconButton(
+                    icon: const Icon(LucideIcons.trash2, size: 20),
+                    onPressed: () {
+                      ref
+                          .read(habitsControllerProvider.notifier)
+                          .deleteHabit(habit.id);
+                    },
+                  ),
+                ),
+              );
+            },
+          );
+        },
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, s) => Center(child: Text('Error: $e')),
       ),

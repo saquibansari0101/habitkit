@@ -48,4 +48,4 @@ final class GithubServiceProvider
   }
 }
 
-String _$githubServiceHash() => r'4aef1c4bf62fe0a1607d33b2073514bd12c8cb2f';
+String _$githubServiceHash() => r'b2c8ea5386e095d1ff1e9c0c92609054a695fb7e';

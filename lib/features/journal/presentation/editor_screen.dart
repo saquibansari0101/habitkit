@@ -41,6 +41,20 @@ class _EditorScreenState extends ConsumerState<EditorScreen>
     _isInitialized = true;
   }
 
+  String _formatDate(DateTime date) {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final entryDate = DateTime(date.year, date.month, date.day);
+
+    final difference = today.difference(entryDate).inDays;
+
+    if (difference == 0) return 'Today';
+    if (difference == 1) return 'Yesterday';
+    if (difference == -1) return 'Tomorrow';
+
+    return '${date.day}/${date.month}/${date.year}';
+  }
+
   Future<void> _save() async {
     await ref
         .read(journalControllerProvider(widget.date).notifier)
@@ -58,8 +72,38 @@ class _EditorScreenState extends ConsumerState<EditorScreen>
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Entry for ${widget.date.toString().split(' ')[0]}'),
+        title: Text(_formatDate(widget.date)),
+        leading: IconButton(
+          icon: const Icon(LucideIcons.home),
+          onPressed: () {
+            Navigator.pop(context);
+          },
+        ),
         actions: [
+          IconButton(
+            icon: const Icon(LucideIcons.chevronLeft),
+            onPressed: () {
+              final previousDate = widget.date.subtract(
+                const Duration(days: 1),
+              );
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => EditorScreen(date: previousDate),
+                ),
+              );
+            },
+          ),
+          IconButton(
+            icon: const Icon(LucideIcons.chevronRight),
+            onPressed: () {
+              final nextDate = widget.date.add(const Duration(days: 1));
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (_) => EditorScreen(date: nextDate)),
+              );
+            },
+          ),
           IconButton(icon: const Icon(LucideIcons.save), onPressed: _save),
         ],
         bottom: TabBar(

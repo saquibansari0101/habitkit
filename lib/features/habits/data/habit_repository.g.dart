@@ -49,4 +49,4 @@ final class HabitRepositoryProvider
   }
 }
 
-String _$habitRepositoryHash() => r'f3d09b2190e5b058be654b4105233c96598e5a9b';
+String _$habitRepositoryHash() => r'9ee811bf40da77ebb1d3b9f52a6ec5a328f47b49';

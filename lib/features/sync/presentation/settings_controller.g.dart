@@ -34,7 +34,7 @@ final class SettingsControllerProvider
 }
 
 String _$settingsControllerHash() =>
-    r'4df4d8393541f5315afe88eb1bf508d41b9bf3ce';
+    r'3860f580ffeb17cbd8f9855cbc26c4079721778c';
 
 abstract class _$SettingsController extends $AsyncNotifier<void> {
   FutureOr<void> build();

@@ -50,7 +50,7 @@ final class JournalControllerProvider
   }
 }
 
-String _$journalControllerHash() => r'44ebd61c104ec3c1086bf11e8bc05bf7a3ea4f07';
+String _$journalControllerHash() => r'46ce7bccc48135851ca33cdb0428671a9757a9f6';
 
 final class JournalControllerFamily extends $Family
     with
@@ -135,4 +135,86 @@ final class HabitsProvider
   }
 }
 
-String _$habitsHash() => r'f0f26babd6e86f8c35ba02a5fcdee94d737a9c6f';
+String _$habitsHash() => r'8dd08792d7e488b21aeea8a0b60c6b7d50647f88';
+
+@ProviderFor(recentEntries)
+final recentEntriesProvider = RecentEntriesProvider._();
+
+final class RecentEntriesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<JournalEntry>>,
+          List<JournalEntry>,
+          FutureOr<List<JournalEntry>>
+        >
+    with
+        $FutureModifier<List<JournalEntry>>,
+        $FutureProvider<List<JournalEntry>> {
+  RecentEntriesProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'recentEntriesProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$recentEntriesHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<List<JournalEntry>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<JournalEntry>> create(Ref ref) {
+    return recentEntries(ref);
+  }
+}
+
+String _$recentEntriesHash() => r'ea6fef5beba1fe2aec0852e3c5a39fa62088e69d';
+
+@ProviderFor(habitStats)
+final habitStatsProvider = HabitStatsProvider._();
+
+final class HabitStatsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<Map<String, HabitStats>>,
+          Map<String, HabitStats>,
+          FutureOr<Map<String, HabitStats>>
+        >
+    with
+        $FutureModifier<Map<String, HabitStats>>,
+        $FutureProvider<Map<String, HabitStats>> {
+  HabitStatsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'habitStatsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$habitStatsHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<Map<String, HabitStats>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<Map<String, HabitStats>> create(Ref ref) {
+    return habitStats(ref);
+  }
+}
+
+String _$habitStatsHash() => r'a0d725a41c808bd0eccc93669f82bae83ce72a5f';
